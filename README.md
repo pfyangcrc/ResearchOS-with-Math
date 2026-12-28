@@ -1,6 +1,6 @@
 <p align="center"> <b>EN</b> | <a href="README-zh.md">ZH</a></p>
 
-# ResearchOS User Guide (English)
+# ResearchOS User Guide
 
 > ResearchOS is a file-based research workflow system built for collaboration with AI agents.  
 > It runs the loop **PORTFOLIO → paper discovery → PAPER_DOWNLOAD → PAPER_PIPELINE → Paper Insight → Plan / Protocol → Reports → PORTFOLIO** to manage multiple research projects, while reducing context loss and token consumption through "files as state, scripts for deterministic operations, and LLMs only for understanding and judgment."
