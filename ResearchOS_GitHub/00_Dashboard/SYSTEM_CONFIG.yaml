@@ -1,0 +1,128 @@
+version: 0.1.0
+system: ResearchOS
+updated_at: "2026-12-02"
+timezone: Asia/Taipei
+
+paths:
+  literature: 01_Literature_Intelligence
+  knowledge: 02_Knowledge_Base
+  paper_index: 01_Literature_Intelligence/PAPER_INDEX.md
+  ideas: 03_Research_Ideas
+  projects: 04_Projects
+  templates: 05_Templates
+  workflows: 06_AI_Workflows
+  pipeline_scripts: 07_Pipeline_Script
+  pipeline_dir: 07_Pipeline_Script/pipeline
+  pipeline_orchestrator: 07_Pipeline_Script/pipeline/run_pipeline.py
+  external_pdf_library: 01_Literature_Intelligence
+  demo1_code: /path/to/code/DEMO1
+  demo2_code: /path/to/code/DEMO2
+
+source_of_truth:
+  idea_ids_and_status: 03_Research_Ideas/Idea_Registry.yaml
+  idea_analysis: 03_Research_Ideas/PAPER_IDEAS_Versions
+  idea_analysis_rule: latest YYYY.MM.DD filename
+  project_plan: 04_Projects/<project>/plan.md
+  paper_insight: 04_Projects/<project>/Paper_insight/YYYY.MM.DD.MD
+  experiment_protocol: 04_Projects/<project>/protocol.md
+  run_evidence: external project directory; OS stores no run directory
+  route_decisions: 04_Projects/<project>/reports.MD
+
+domains:
+  DEMO1: Example research domain 1
+  DEMO2: Example research domain 2
+
+idea_tiers: [S, A, B, C]
+idea_lifecycles: [candidate, assessing, validating, selected, paused, rejected, merged]
+project_statuses: [active, paused, blocked, writing, completed, archived]
+experiment_statuses: [planned, running, completed, paused, abandoned]
+run_statuses: [queued, running, completed, failed, cancelled]
+decision_types: [continue, modify, pause, reject, merge, split]
+evidence_levels: [E0, E1, E2, E3, E4]
+
+wip_limits:
+  deep_reading_per_week: 5
+  new_ideas_per_week: 3
+
+reviews:
+  mode: inline_in_reports
+  daily: true
+  weekly: true
+  milestone: monthly
+
+project_docs:
+  canonical: 04_Projects/<project>
+  duplicate_in_code_repo: forbidden
+  code_repo_pointer: RESEARCH.md or README link
+  sync_before_daily: freshness_check_only
+
+ai_policy:
+  read: allowed
+  draft: allowed
+  commit: requires_user_approval
+  auto_update_exceptions:
+    - 03_Research_Ideas/PAPER_IDEAS_Versions/YYYY.MM.DD.md
+  auto_commit_paths: []
+  paper_reading:
+    allowed_write_paths:
+      - 04_Projects/*/Paper_insight/*.MD
+      - 03_Research_Ideas/drafts/*/PAPER_CANDIDATE_LEDGER.md
+    forbidden_write_paths:
+      - "03_Research_Ideas/ (except drafts/*/PAPER_CANDIDATE_LEDGER.md)"
+      - 02_Knowledge_Base
+      - 01_Literature_Intelligence/Daily
+      - 01_Literature_Intelligence/Weekly
+      - 01_Literature_Intelligence/Conference
+  idea_synthesis:
+    allowed_write_paths:
+      - 03_Research_Ideas/
+  daily_triage:
+    allowed_write_paths:
+      - 03_Research_Ideas/drafts/*/PAPER_CANDIDATE_LEDGER.md
+  math_note:
+    default_write_paths:
+      - 04_Projects/<project>/Paper_insight/YYYY.MM.DD.MD
+    value_gate_write_paths:
+      - 02_Knowledge_Base/Mathematical_Tools/
+  project_agent:
+    instructions: 04_Projects/<project>/RESEARCH.md
+    allowed_write_paths:
+      - 04_Projects/<project>/plan.md
+      - 04_Projects/<project>/protocol.md
+      - 04_Projects/<project>/reports.MD
+      - 04_Projects/PORTFOLIO.md#<project>  # 仅本项目行/节；“项目描述”只读
+    read_only_paths:
+      - 04_Projects/PORTFOLIO.md#<project>/项目描述  # 只有用户明确指示时才修改
+      - 04_Projects/<project>/RESEARCH.md
+      - 04_Projects/<project>/Paper_insight/YYYY.MM.DD.MD
+      - 04_Projects/<project>/README.md
+  forbidden:
+    - overwrite_raw_daily_weekly
+    - duplicate_pdf_download
+    - write_02_knowledge_base_on_paper_reading
+    - duplicate_project_docs_in_code_repo
+    - change_protocol_without_decision
+
+change_control:
+  paper_ideas_versioning:
+    latest_mirrors_current: true
+    same_day_small_edit: in_place
+    new_batch: copy_previous_to_new_dated_file
+    historical_versions: read_only
+  require_user_instruction_for:
+    - 04_Projects/<project>/plan.md
+    - 04_Projects/<project>/protocol.md
+    - 04_Projects/<project>/reports.MD
+  immutable_after_completion:
+    - raw run outputs in external project directories
+    - original daily/weekly/conference snapshots
+  require_decision_reference_for:
+    - Idea tier or lifecycle change
+    - Project status change
+    - Protocol change
+
+literature:
+  no_redownload: true
+  dedupe_by: [arxiv_id, normalized_title]
+  queue_order: date_desc_then_priority
+  full_titles_required: true

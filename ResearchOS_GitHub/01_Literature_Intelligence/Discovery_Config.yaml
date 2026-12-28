@@ -1,0 +1,46 @@
+version: 0.1.0
+updated_at: "2026-01-01"
+
+sources:
+  - papers_cool
+  - arxiv
+  - openalex
+  - conference_proceedings
+  - project_pages
+
+topics:
+  DEMO1:
+    name: Example research topic
+    keywords: [example method, example baseline, reproducible research]
+  DEMO2:
+    name: Second example research topic
+    keywords: [evaluation protocol, ablation study, benchmark]
+
+weekly_rotation:
+  mandatory: [DEMO1]
+  rotating: [DEMO2]
+  policy: "2 mandatory + 1 rotating per week; rotate in order"
+
+filters:
+  first_publication_only: true
+  prefer_peer_reviewed: true
+  verify_arxiv_first_submission: true
+  exclude:
+    - old_preprint_updated_only
+    - non_archival_workshop
+    - no_pdf
+
+dedupe:
+  keys: [arxiv_id, normalized_title]
+  normalize: "lowercase, remove punctuation and whitespace"
+
+outputs:
+  weekly: 01_Literature_Intelligence/Weekly/YYYY-WXX.md
+  daily_queue_dir: 01_Literature_Intelligence
+  paper_index: 01_Literature_Intelligence/PAPER_INDEX.md
+
+download:
+  script: 07_Pipeline_Script/Paper_download/Download_daily/download_daily.py
+  check_existing_first: true
+  filename: full_title
+  pdf_library: 01_Literature_Intelligence
