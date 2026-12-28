@@ -1,0 +1,123 @@
+<svg width="960" height="820" viewBox="0 0 960 820" xmlns="http://www.w3.org/2000/svg">
+  <title>PAPER_PIPELINE Flow</title>
+  <desc>Recommendation MD → PAPER_DOWNLOAD → run_pipeline.py orchestrator (Stage 0–6) → outputs</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#333"/>
+    </marker>
+    <marker id="arrDash" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#777"/>
+    </marker>
+    <style>
+      .script { fill:#eef2ff; stroke:#6366f1; stroke-width:2; }
+      .llmstep { fill:#fff7ed; stroke:#f59e0b; stroke-width:2; }
+      .io-box { fill:#f8fafc; stroke:#475569; stroke-width:2; }
+      text { font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif; font-size:13px; fill:#111; }
+      .bold { font-weight:bold; font-size:14px; }
+      .small { font-size:11px; fill:#475569; }
+      .solid { stroke:#333; stroke-width:1.4; fill:none; marker-end:url(#arr); }
+      .dashed { stroke:#777; stroke-width:1.4; stroke-dasharray:5 4; fill:none; marker-end:url(#arrDash); }
+    </style>
+  </defs>
+
+  <!-- Input: recommendation MD -->
+  <rect x="40" y="20" width="240" height="60" class="io-box" rx="4"/>
+  <text x="60" y="45" class="bold">Recommendation MD</text>
+  <text x="60" y="68">Daily / Weekly / Conference</text>
+
+  <!-- PAPER_DOWNLOAD script -->
+  <rect x="40" y="110" width="240" height="80" class="script" rx="4"/>
+  <text x="60" y="135" class="bold">PAPER_DOWNLOAD (script)</text>
+  <text x="60" y="158">parse · dedupe · download</text>
+  <text x="60" y="176">update PAPER_INDEX</text>
+
+  <!-- PDF inputs -->
+  <rect x="40" y="205" width="240" height="50" class="io-box" rx="4"/>
+  <text x="60" y="235" class="bold">SOURCE_MD_DIR/*.pdf</text>
+
+  <!-- Orchestrator outer frame -->
+  <rect x="320" y="20" width="590" height="720" rx="8" fill="#f7f8fa" stroke="#94a3b8" stroke-width="2"/>
+  <text x="340" y="48" class="bold">07_Pipeline_Script/pipeline/run_pipeline.py · Orchestrator (no LLM)</text>
+
+  <!-- Stage 0 -->
+  <rect x="350" y="70" width="530" height="60" class="script" rx="4"/>
+  <text x="370" y="95" class="bold">Stage 0 · list_projects.py</text>
+  <text x="370" y="118">read PORTFOLIO project overview</text>
+
+  <!-- for each project loop block -->
+  <rect x="350" y="150" width="530" height="320" rx="6" fill="#ffffff" stroke="#b0b8c4"/>
+  <text x="365" y="172" class="bold">for each PROJECT (sequential loop)</text>
+
+  <rect x="370" y="190" width="490" height="54" class="llmstep" rx="4"/>
+  <text x="390" y="214" class="bold">Stage 1  Paper Agent triage</text>
+  <text x="390" y="236">dedupe_candidates.py / resolve_pdf.py</text>
+
+  <rect x="370" y="254" width="490" height="54" class="llmstep" rx="4"/>
+  <text x="390" y="278" class="bold">Stage 1.5  Candidate pre-record</text>
+  <text x="390" y="300">write PAPER_CANDIDATE_LEDGER.md</text>
+
+  <rect x="370" y="318" width="490" height="54" class="llmstep" rx="4"/>
+  <text x="390" y="342" class="bold">Stage 2  Paper Agent close reading</text>
+  <text x="390" y="364">generate Paper_insight + cache/text</text>
+
+  <rect x="370" y="382" width="490" height="54" class="llmstep" rx="4"/>
+  <text x="390" y="406" class="bold">Stage 3  Idea Synthesizer</text>
+  <text x="390" y="428">method drafts + _INDEX.md</text>
+
+  <!-- Global stages outside the loop -->
+  <rect x="350" y="490" width="530" height="52" class="llmstep" rx="4"/>
+  <text x="370" y="514" class="bold">Stage 3.5  Triage finalization</text>
+  <text x="370" y="534">update Ledger: Triage / Reason</text>
+
+  <rect x="350" y="552" width="530" height="52" class="llmstep" rx="4"/>
+  <text x="370" y="576" class="bold">Stage 4  Math Analyst</text>
+  <text x="370" y="596">Math Note / AGENDA / Math Coverage table</text>
+
+  <rect x="350" y="614" width="530" height="52" class="llmstep" rx="4"/>
+  <text x="370" y="638" class="bold">Stage 5  Global PAPER_IDEAS</text>
+  <text x="370" y="658">current version + Direction Coverage table</text>
+
+  <rect x="350" y="676" width="530" height="54" class="script" rx="4"/>
+  <text x="370" y="700" class="bold">Stage 6  validate_run + summarize_run</text>
+  <text x="370" y="722">deterministic audit + final brief</text>
+
+  <!-- Independent Claude sessions -->
+  <rect x="40" y="320" width="240" height="115" class="llmstep" rx="4"/>
+  <text x="58" y="345" class="bold">Independent Claude session</text>
+  <text x="58" y="368">2 session types / project:</text>
+  <text x="58" y="391">· Paper Agent (Stage 1–2)</text>
+  <text x="58" y="414">· Idea Synthesizer (Stage 3)</text>
+
+  <!-- Outputs -->
+  <rect x="320" y="750" width="590" height="55" class="io-box" rx="4"/>
+  <text x="340" y="775" class="bold">Outputs</text>
+  <text x="340" y="795">Paper_insight · method drafts · Math Notes · Ledger · _INDEX.md · PAPER_IDEAS</text>
+
+  <!-- Vertical flow on left input column -->
+  <path d="M160,80 L160,108" class="solid"/>
+  <path d="M160,190 L160,203" class="solid"/>
+
+  <!-- PDF → Stage 1 (Pre-Stage readiness check) -->
+  <path d="M280,230 L368,204" class="solid"/>
+  <text x="286" y="196" class="small">PDF ready</text>
+
+  <!-- Orchestrator internal vertical arrows -->
+  <path d="M615,130 L615,148" class="solid"/>
+  <path d="M615,244 L615,252" class="solid"/>
+  <path d="M615,308 L615,316" class="solid"/>
+  <path d="M615,372 L615,380" class="solid"/>
+  <path d="M615,470 L615,488" class="solid"/>
+  <path d="M615,542 L615,550" class="solid"/>
+  <path d="M615,604 L615,612" class="solid"/>
+  <path d="M615,666 L615,674" class="solid"/>
+  <path d="M615,730 L615,748" class="solid"/>
+
+  <!-- Dashed links from LLM sessions to stages -->
+  <path d="M280,375 L368,232" class="dashed"/>
+  <path d="M280,375 L368,281" class="dashed"/>
+  <path d="M280,375 L368,345" class="dashed"/>
+  <path d="M280,375 L368,409" class="dashed"/>
+  <path d="M280,375 L348,516" class="dashed"/>
+  <path d="M280,375 L348,578" class="dashed"/>
+  <path d="M280,375 L348,640" class="dashed"/>
+</svg>

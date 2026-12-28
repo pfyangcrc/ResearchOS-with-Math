@@ -1,0 +1,64 @@
+<svg width="880" height="640" viewBox="0 0 880 640" xmlns="http://www.w3.org/2000/svg">
+  <title>ResearchOS 多项目科研闭环</title>
+  <desc>PORTFOLIO → 论文发现 → PAPER_DOWNLOAD → PAPER_PIPELINE → 项目 Agent → reports.MD → 回到 PORTFOLIO</desc>
+  <defs>
+    <marker id="arrowLoop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#333"/>
+    </marker>
+    <style>
+      .block { fill:#ffffff; stroke:#334155; stroke-width:2; }
+      .store { fill:#f0fdf4; stroke:#22c55e; stroke-width:2; }
+      .llm { fill:#fff7ed; stroke:#f59e0b; stroke-width:2; }
+      .script { fill:#eef2ff; stroke:#6366f1; stroke-width:2; }
+      .mixed { fill:#f5f3ff; stroke:#8b5cf6; stroke-width:2; }
+      text { font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",Arial,sans-serif; font-size:13px; fill:#111; }
+      .title { font-weight:bold; font-size:14px; }
+      .label { font-size:12px; fill:#475569; }
+      .ln { stroke:#333; stroke-width:1.6; fill:none; marker-end:url(#arrowLoop); }
+    </style>
+  </defs>
+
+  <!-- PORTFOLIO -->
+  <rect x="280" y="20" width="320" height="75" rx="6" class="store"/>
+  <text x="300" y="45" class="title">PORTFOLIO.md</text>
+  <text x="300" y="68">项目描述 + 当前困境</text>
+
+  <!-- 论文发现推荐 -->
+  <rect x="280" y="120" width="320" height="75" rx="6" class="llm"/>
+  <text x="300" y="145" class="title">论文发现与推荐（LLM）</text>
+  <text x="300" y="168">输出 → 推荐 MD</text>
+
+  <!-- PAPER_DOWNLOAD -->
+  <rect x="280" y="220" width="320" height="70" rx="6" class="script"/>
+  <text x="300" y="245" class="title">PAPER_DOWNLOAD（脚本）</text>
+  <text x="300" y="268">下载 PDF + 更新 PAPER_INDEX</text>
+
+  <!-- PAPER_PIPELINE -->
+  <rect x="280" y="310" width="320" height="105" rx="6" class="mixed"/>
+  <text x="300" y="335" class="title">PAPER_PIPELINE</text>
+  <text x="300" y="358">编排器 + LLM 短会话 · Stage 0–6</text>
+  <text x="300" y="380">输出：Paper_insight · method drafts</text>
+  <text x="300" y="402">Math Notes · PAPER_IDEAS</text>
+
+  <!-- 项目 Agent + 实验 -->
+  <rect x="280" y="435" width="320" height="85" rx="6" class="block"/>
+  <text x="300" y="460" class="title">项目 Agent</text>
+  <text x="300" y="483">plan.md → protocol.md</text>
+  <text x="300" y="505">外部代码目录执行实验</text>
+
+  <!-- reports.MD -->
+  <rect x="280" y="540" width="320" height="70" rx="6" class="store"/>
+  <text x="300" y="565" class="title">reports.MD</text>
+  <text x="300" y="588">实验结论 + 路线判决</text>
+
+  <!-- 垂直主流程连线 -->
+  <path d="M440,95 L440,118" class="ln"/>
+  <path d="M440,195 L440,218" class="ln"/>
+  <path d="M440,290 L440,308" class="ln"/>
+  <path d="M440,415 L440,433" class="ln"/>
+  <path d="M440,520 L440,538" class="ln"/>
+
+  <!-- 闭环回路：单条折线，只在进入 PORTFOLIO 处保留一个箭头 -->
+  <path d="M280,575 L170,575 L170,58 L276,58" class="ln"/>
+  <text x="150" y="320" text-anchor="middle" transform="rotate(-90 150 320)" class="label">根据 reports 更新主线 · 回到 PORTFOLIO</text>
+</svg>

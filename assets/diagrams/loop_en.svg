@@ -1,0 +1,64 @@
+<svg width="880" height="640" viewBox="0 0 880 640" xmlns="http://www.w3.org/2000/svg">
+  <title>ResearchOS Multi-Project Closed Loop</title>
+  <desc>PORTFOLIO → paper discovery → PAPER_DOWNLOAD → PAPER_PIPELINE → project agent → reports.MD → back to PORTFOLIO</desc>
+  <defs>
+    <marker id="arrowLoop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#333"/>
+    </marker>
+    <style>
+      .block { fill:#ffffff; stroke:#334155; stroke-width:2; }
+      .store { fill:#f0fdf4; stroke:#22c55e; stroke-width:2; }
+      .llm { fill:#fff7ed; stroke:#f59e0b; stroke-width:2; }
+      .script { fill:#eef2ff; stroke:#6366f1; stroke-width:2; }
+      .mixed { fill:#f5f3ff; stroke:#8b5cf6; stroke-width:2; }
+      text { font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif; font-size:13px; fill:#111; }
+      .title { font-weight:bold; font-size:14px; }
+      .label { font-size:12px; fill:#475569; }
+      .ln { stroke:#333; stroke-width:1.6; fill:none; marker-end:url(#arrowLoop); }
+    </style>
+  </defs>
+
+  <!-- PORTFOLIO -->
+  <rect x="280" y="20" width="320" height="75" rx="6" class="store"/>
+  <text x="300" y="45" class="title">PORTFOLIO.md</text>
+  <text x="300" y="68">project description + current bottleneck</text>
+
+  <!-- Paper discovery -->
+  <rect x="280" y="120" width="320" height="75" rx="6" class="llm"/>
+  <text x="300" y="145" class="title">Paper discovery (LLM)</text>
+  <text x="300" y="168">output → recommendation MD</text>
+
+  <!-- PAPER_DOWNLOAD -->
+  <rect x="280" y="220" width="320" height="70" rx="6" class="script"/>
+  <text x="300" y="245" class="title">PAPER_DOWNLOAD (script)</text>
+  <text x="300" y="268">download PDFs + update PAPER_INDEX</text>
+
+  <!-- PAPER_PIPELINE -->
+  <rect x="280" y="310" width="320" height="105" rx="6" class="mixed"/>
+  <text x="300" y="335" class="title">PAPER_PIPELINE</text>
+  <text x="300" y="358">orchestrator + LLM sessions · Stage 0–6</text>
+  <text x="300" y="380">output: Paper_insight · method drafts</text>
+  <text x="300" y="402">Math Notes · PAPER_IDEAS</text>
+
+  <!-- Project agent + experiments -->
+  <rect x="280" y="435" width="320" height="85" rx="6" class="block"/>
+  <text x="300" y="460" class="title">Project Agent</text>
+  <text x="300" y="483">plan.md → protocol.md</text>
+  <text x="300" y="505">run experiments in external code dir</text>
+
+  <!-- reports.MD -->
+  <rect x="280" y="540" width="320" height="70" rx="6" class="store"/>
+  <text x="300" y="565" class="title">reports.MD</text>
+  <text x="300" y="588">experiment results + route decision</text>
+
+  <!-- Vertical main-flow arrows -->
+  <path d="M440,95 L440,118" class="ln"/>
+  <path d="M440,195 L440,218" class="ln"/>
+  <path d="M440,290 L440,308" class="ln"/>
+  <path d="M440,415 L440,433" class="ln"/>
+  <path d="M440,520 L440,538" class="ln"/>
+
+  <!-- Closed loop: single polyline, one arrowhead entering PORTFOLIO -->
+  <path d="M280,575 L170,575 L170,58 L276,58" class="ln"/>
+  <text x="150" y="320" text-anchor="middle" transform="rotate(-90 150 320)" class="label">update main line from reports · back to PORTFOLIO</text>
+</svg>
