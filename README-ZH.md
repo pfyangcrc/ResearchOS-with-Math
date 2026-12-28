@@ -1,10 +1,10 @@
 <p align="center"> <a href="README.md">EN</a> | <b>ZH</b></p>
 
 <div align="center">
-  <a href="https://blog.csdn.net/qq_44681809/article/details/159471868?spm=1011.2415.3001.5331">CSDN</a> |
-  <a href="https://mp.weixin.qq.com/s/djZXenxbLJx7EFj2MO_rZQ">微信公众号</a> |
-  <a href="https://zhuanlan.zhihu.com/p/2043442908230055571">知乎</a> |
-  <a href="https://www.xiaohongshu.com/discovery/item/6a1843780000000035031a00?source=webshare&xhsshare=pc_web&xsec_token=YBseN0uLmI_i6IpPHHc0chcYsWYqWvN6v5fXJNKOmpk0A=&xsec_source=pc_share">小红书</a>
+  <a href="https://blog.csdn.net/qq_44681809/article/details/173197514?spm=1011.2415.3001.5331">CSDN</a> |
+  <a href="https://mp.weixin.qq.com/s/UE54OmN3jKgV23vLLa2aGg">微信公众号</a> |
+  <a href="https://zhuanlan.zhihu.com/p/2120906030741833331">知乎</a> |
+  <a href="https://www.xiaohongshu.com/discovery/item/6b3212a90000000004025d8c?source=webshare&xhsshare=pc_web&xsec_token=YB-aszyduJMJbiUboozmWj9lkX6VJAaXJQBCcilYDq5NQ=&xsec_source=pc_share">小红书</a>
 </div></p>
 
 <p align="center"> <a>QQ 交流群：922230617</a>
