@@ -131,7 +131,7 @@ ResearchOS/
 
 ### Step 1：下载并解压
 
-从 GitHub Release 下载压缩包，解压到目标目录，例如：
+从 [GitHub Release](https://github.com/pfyangcrc/ResearchOS-with-Math/releases/tag/v1.0.1) 下载压缩包，解压到目标目录，例如：
 
 ```text
 /path/to/ResearchOS
