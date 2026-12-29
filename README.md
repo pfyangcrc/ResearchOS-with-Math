@@ -201,7 +201,7 @@ Global requirements:
 - Keep it concise: recommended papers list only title + reason; extended research entries should be 2–4 sentences each.
 - The screening principle is not keyword similarity, but whether the paper can bring new mechanisms, testable hypotheses, mathematical tools, or experiment designs to the existing research.
 - Ignore statements such as "terminated/paused" in projects; still recommend relevant content.
-- In addition, output: "Total papers in this document: XX | Papers after deduplication: XX".
+- In addition, output: "Total papers in this document: XX | Papers after deduplication: XX". The total papers is not the number of papers on the input link page, but the sum of the papers in each entry in this document (including duplicates).
 
 I. DEMO1
 
