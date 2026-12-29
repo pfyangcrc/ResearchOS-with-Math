@@ -124,7 +124,7 @@ Before first use, read:
 
 ### Step 1: Download and Extract
 
-Download the archive from GitHub Release and extract it to a target directory, for example:
+Download the archive from [GitHub Release](https://github.com/pfyangcrc/ResearchOS-with-Math/releases/tag/v1.0.1) and extract it to a target directory, for example:
 
 ```text
 /path/to/ResearchOS
